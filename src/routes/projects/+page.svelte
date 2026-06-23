@@ -25,7 +25,7 @@
 		"work-my-sets",
 	];
 	const demoUrls: Record<string, string> = {
-		veloquent: "https://demo.velophp.com",
+		veloquent: "https://velophp.com",
 		"velo-flashcard": "https://kevintherm.github.io/velo-flashcard",
 	};
 
