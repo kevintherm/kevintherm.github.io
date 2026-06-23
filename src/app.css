@@ -1,0 +1,244 @@
+/* CSS Design System for Monochrome Newspaper Portfolio */
+
+:root {
+	--bg-paper: #f5f2eb; /* Creamy book paper / newsprint */
+	--fg-ink: #161616; /* Dark printer ink */
+	--fg-ink-muted: #5e5b54; /* Muted ink */
+	--border-color: #222222; /* Sharp ink lines */
+	--border-double: double 6px #222222;
+	--font-serif: "Alegreya", Georgia, serif;
+	--font-sans: "Alegreya Sans", system-ui, -apple-system, sans-serif;
+	--font-mono: "JetBrains Mono", monospace;
+	--theme-transition: background-color 0.5s cubic-bezier(0.4, 0, 0.2, 1), 
+	                    color 0.5s cubic-bezier(0.4, 0, 0.2, 1), 
+	                    border-color 0.5s cubic-bezier(0.4, 0, 0.2, 1),
+	                    text-decoration-color 0.5s cubic-bezier(0.4, 0, 0.2, 1),
+	                    fill 0.5s cubic-bezier(0.4, 0, 0.2, 1),
+	                    stroke 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+:root.dark {
+	--bg-paper: #121212; /* Inverted dark charcoal paper */
+	--fg-ink: #e6e3dc; /* Soft cream ink */
+	--fg-ink-muted: #9c9992; /* Inverted muted ink */
+	--border-color: #3d3b36; /* Dark slate line */
+	--border-double: double 6px #3d3b36;
+}
+
+* {
+	box-sizing: border-box;
+}
+
+body {
+	background-color: var(--bg-paper);
+	color: var(--fg-ink);
+	font-family: var(--font-sans);
+	transition: var(--theme-transition);
+	margin: 0;
+	padding: 0;
+	line-height: 1.6;
+	overflow-y: scroll;
+}
+
+/* Typography base */
+h1, h2, h3, h4, h5, h6 {
+	font-family: var(--font-serif);
+	color: var(--fg-ink);
+	margin-top: 0;
+	line-height: 1.15;
+	font-weight: 800;
+	transition: var(--theme-transition);
+}
+
+p {
+	margin-top: 0;
+	margin-bottom: 1.25rem;
+	font-size: 1.05rem;
+	text-align: justify;
+	text-justify: inter-word;
+}
+
+a {
+	color: var(--fg-ink);
+	text-decoration: underline;
+	text-underline-offset: 3px;
+	transition: var(--theme-transition);
+}
+
+a:hover {
+	color: var(--fg-ink-muted);
+}
+
+/* Scrollbar styles */
+::-webkit-scrollbar {
+	width: 10px;
+	height: 10px;
+}
+::-webkit-scrollbar-track {
+	background: var(--bg-paper);
+}
+::-webkit-scrollbar-thumb {
+	background: var(--border-color);
+	border: 3px solid var(--bg-paper);
+	border-radius: 0;
+}
+::-webkit-scrollbar-thumb:hover {
+	background: var(--fg-ink-muted);
+}
+
+/* Layout Utilities */
+.container {
+	max-width: 1000px;
+	margin: 0 auto;
+	padding: 2rem 1.5rem;
+}
+
+@media (max-width: 600px) {
+	.container {
+		padding: 1rem;
+	}
+}
+
+/* Borders & Separators */
+.double-border-y {
+	border-top: var(--border-double);
+	border-bottom: var(--border-double);
+}
+
+.border-y {
+	border-top: 1px solid var(--border-color);
+	border-bottom: 1px solid var(--border-color);
+}
+
+.border-t {
+	border-top: 1px solid var(--border-color);
+}
+
+.border-b {
+	border-bottom: 1px solid var(--border-color);
+}
+
+.border-l {
+	border-left: 1px solid var(--border-color);
+}
+
+.border-r {
+	border-right: 1px solid var(--border-color);
+}
+
+/* Newspaper Grid Columns */
+.newspaper-row {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 2rem;
+}
+
+.col-3 {
+	flex: 3;
+	min-width: 300px;
+}
+
+.col-2 {
+	flex: 2;
+	min-width: 250px;
+}
+
+.col-1 {
+	flex: 1;
+	min-width: 200px;
+}
+
+@media (max-width: 768px) {
+	.newspaper-row {
+		flex-direction: column;
+		gap: 1.5rem;
+	}
+	.col-3, .col-2, .col-1 {
+		flex: 1;
+		min-width: 100%;
+	}
+	.border-l, .border-r {
+		border-left: none;
+		border-right: none;
+		border-top: 1px solid var(--border-color);
+		padding-top: 1.5rem;
+	}
+}
+
+/* Vintage drop-cap for editorial bio opening */
+.drop-cap::first-letter {
+	font-family: var(--font-serif);
+	font-size: 5rem;
+	float: left;
+	line-height: 0.75;
+	padding: 0.15rem 0.5rem 0 0;
+	font-weight: 900;
+	color: var(--fg-ink);
+}
+
+/* Section Header Banners */
+.section-headline {
+	font-family: var(--font-serif);
+	text-transform: uppercase;
+	font-size: 1.8rem;
+	font-weight: 900;
+	letter-spacing: -0.02em;
+	border-bottom: 1px solid var(--border-color);
+	padding-bottom: 0.25rem;
+	margin-bottom: 1.5rem;
+	display: flex;
+	align-items: center;
+	gap: 0.5rem;
+}
+
+/* Custom elements */
+.badge-mono {
+	font-family: var(--font-mono);
+	font-size: 0.8rem;
+	border: 1px solid var(--border-color);
+	padding: 0.15rem 0.5rem;
+	text-transform: uppercase;
+	transition: var(--theme-transition);
+}
+
+/* Transition Animations */
+.fade-in {
+	animation: fadeIn 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes fadeIn {
+	from {
+		opacity: 0;
+		transform: translateY(10px);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+/* Button & interactive components */
+.btn-mono {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.5rem;
+	background: none;
+	border: 1px solid var(--border-color);
+	color: var(--fg-ink);
+	padding: 0.5rem 1rem;
+	font-family: var(--font-serif);
+	font-weight: 700;
+	font-size: 1.05rem;
+	text-decoration: none;
+	cursor: pointer;
+	transition: var(--theme-transition);
+}
+
+.btn-mono:hover {
+	background-color: var(--fg-ink);
+	color: var(--bg-paper);
+}
+
+.btn-mono:active {
+	transform: scale(0.98);
+}
